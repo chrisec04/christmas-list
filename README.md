@@ -38,6 +38,8 @@ More optional fields: `retiring: true` adds a "Retiring soon" label (LEGO sets l
 
 Tags open the Details window when clicked, so there is no separate Details button. Prices are re-checked daily by a scheduled task until a week before Christmas.
 
+**"New on the list" pop-up:** when you add an item, give it an `added` date and time (for example `added: '2026-11-30T13:20:00-08:00'`) in `items.js` or `kiwi-items.js`. The next time someone who has visited before opens that list, a one-time pop-up lists the items added since their last visit, each with a View button that jumps to the tag and makes it glow. It never shows for items someone has already taken, never shows for brand-new visitors or in Surprise View, and each person sees an item only once. "Last visit" is remembered per name and per list in that browser (`xmas-seen-v1`), so it does not follow someone to another device. Never change an item's `added` value after it is live. To preview before going live, keep changes on your computer, run the test server, and only push when you approve.
+
 ## Starting a new year
 
 Clear the `claims` data in the Firebase console (Realtime Database, then delete the `claims` node), then update `items.js`. People who used the site last year are remembered on their device, so they will see "Welcome back" first.

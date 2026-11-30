@@ -29,6 +29,10 @@
     list: 'chris',     // chris or kiwi
     entry: false,      // true while the first set of tags swings in
     switching: false,  // true while the list-to-list animation runs
+    returning: false,  // this browser had a saved name before this visit
+    newPending: false, // still need to decide whether to show the "New on the list" pop-up
+    newOpen: false,    // the pop-up is on screen
+    newIds: [],        // items the pop-up is listing
     claims: {},        // itemId -> { by, status, at }
     claimsLoaded: false,
     tier: 0,           // index of the tier on show
@@ -264,6 +268,8 @@
     renderChrome();
     renderPanes();
     renderDrawer();
+    if (state.newOpen) refreshNew();
+    checkNew();
   }
 
   /* ---------- Screens ---------- */
@@ -428,6 +434,8 @@
     renderChrome();
     renderPanes(true);
     renderDrawer();
+    state.newPending = true;
+    checkNew();
   }
 
   // Fades the page out, swaps to the other list, then lets the new tags swing in.
@@ -453,7 +461,7 @@
       renderDrawer();
       updateFloating();
       $('#list-switch').focus({ preventScroll: true });
-      setTimeout(function () { wrap.classList.remove('swap-in'); state.switching = false; }, REDUCED ? 0 : 650);
+      setTimeout(function () { wrap.classList.remove('swap-in'); state.switching = false; state.newPending = true; checkNew(); }, REDUCED ? 0 : 650);
     }, REDUCED ? 0 : 320);
   }
 
@@ -874,12 +882,129 @@
     }
   }
 
+  /* ---------- "New on the list" pop-up ---------- */
+
+  var SEEN_KEY = 'xmas-seen-v1';
+  // Visitors who came before this pop-up existed last saw the list at the start of this day.
+  var NEW_BASELINE = Date.parse('2026-11-30T00:00:00-08:00');
+  var NEW_MAX = 6;
+  var newReturnFocus = null;
+
+  function readSeen() {
+    try { return JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function writeSeen(map) {
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(map)); } catch (e) { /* private mode: fine */ }
+  }
+
+  // Items that are new to this person on this list and that nobody has taken.
+  function newItemsSince(last) {
+    return listItems().filter(function (it) {
+      return it.added && Date.parse(it.added) > last && !state.claims[it.id] && !coveringBox(it);
+    }).sort(function (a, b) { return Date.parse(a.added) - Date.parse(b.added); }).slice(-NEW_MAX);
+  }
+
+  // Runs once per list opened, as soon as we know what is taken. It remembers when this person last
+  // looked (per name and per list on this device), so the pop-up can only appear one time per item.
+  function checkNew() {
+    if (!state.newPending || state.screen !== 'list' || state.switching) return;
+    if (isOwner()) { state.newPending = false; return; }
+    if (!state.claimsLoaded) return;
+    state.newPending = false;
+    var key = state.me + '|' + state.list;
+    var seen = readSeen();
+    var last = seen[key];
+    if (!last) last = state.returning ? NEW_BASELINE : Date.now();
+    var fresh = newItemsSince(last);
+    seen[key] = Date.now();
+    writeSeen(seen);
+    if (fresh.length) setTimeout(function () { if (state.screen === 'list' && !state.newOpen) openNew(fresh); }, REDUCED ? 0 : 1100);
+  }
+
+  function newRow(item) {
+    var pic = h('div', { class: 'npic' });
+    if (item.image) {
+      var img = h('img', { src: item.image, alt: '', loading: 'lazy' });
+      img.addEventListener('error', function () { pic.classList.add('nph'); clear(pic); });
+      pic.appendChild(img);
+    } else {
+      pic.classList.add('nph');
+    }
+    return h('li', { class: 'nrow' }, pic,
+      h('div', { class: 'ninfo' },
+        h('p', { class: 'nname', text: item.name }),
+        priceBlock(item, 'nprice')),
+      h('button', { class: 'btn nview', type: 'button', 'aria-label': 'View ' + item.name, onclick: function () { closeNew(true); viewItem(item); }, text: 'View' }));
+  }
+
+  function fillNew() {
+    var box = $('#new');
+    var items = state.newIds.map(itemById).filter(function (it) { return it && !state.claims[it.id] && !coveringBox(it); });
+    clear(box);
+    box.appendChild(h('button', { class: 'xbtn', id: 'new-x', type: 'button', 'aria-label': 'Close', onclick: function () { closeNew(); }, text: '×' }));
+    box.appendChild(h('h2', { id: 'new-title', text: items.length === 1 ? 'A new item was added!' : 'New items were added!' }));
+    box.appendChild(h('p', { class: 'nsub', text: 'Added to ' + LISTS[state.list].short + ' since your last visit.' }));
+    var ul = h('ul', { class: 'nlist' });
+    items.forEach(function (it) { ul.appendChild(newRow(it)); });
+    box.appendChild(ul);
+    box.appendChild(h('button', { class: 'linkbtn nlater', type: 'button', onclick: function () { closeNew(); }, text: 'Maybe later' }));
+    return items.length;
+  }
+
+  function openNew(items) {
+    state.newIds = items.map(function (it) { return it.id; });
+    if (!fillNew()) return;
+    newReturnFocus = document.activeElement;
+    state.newOpen = true;
+    $('#new-wrap').hidden = false;
+    lockScroll(true);
+    updateFloating();
+    var first = $('#new .nview');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  // Someone took an item while the pop-up was open: drop it, and close if nothing is left.
+  function refreshNew() {
+    if (!fillNew()) { closeNew(true); return; }
+  }
+
+  function closeNew(quiet) {
+    if (!state.newOpen) return;
+    state.newOpen = false;
+    state.newIds = [];
+    $('#new-wrap').hidden = true;
+    if (!state.panel && !state.detail) lockScroll(false);
+    updateFloating();
+    if (!quiet && newReturnFocus && document.contains(newReturnFocus)) newReturnFocus.focus({ preventScroll: true });
+    newReturnFocus = null;
+  }
+
+  // From the pop-up: go to the tag's price tier, scroll to it, and give it a quick glow.
+  function viewItem(item) {
+    var moved = false;
+    if (state.list === 'chris') {
+      var idx = TIERS.map(function (t) { return t.id; }).indexOf(item.tier);
+      if (idx >= 0 && idx !== state.tier) { changeTier(idx, idx > state.tier ? 'fwd' : 'back'); moved = true; }
+    }
+    setTimeout(function () {
+      var tag = $('#stage [data-item="' + item.id + '"]');
+      if (!tag) return;
+      var cell = tag.closest('.cell');
+      tag.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' });
+      if (!cell) return;
+      cell.classList.add('spot');
+      setTimeout(function () { cell.classList.remove('spot'); }, 3000);
+      var open = tag.querySelector('.tagopen');
+      if (open) open.focus({ preventScroll: true });
+    }, moved && !REDUCED ? 850 : 60);
+  }
+
   /* ---------- Floating tab bar (shows once the header has scrolled away) ---------- */
 
   function updateFloating() {
     var y = window.scrollY || document.documentElement.scrollTop || 0;
     state.scrolled = y > 330;
-    $('#mini').hidden = !(state.scrolled && state.screen === 'list' && state.list === 'chris' && !state.panel && !state.detail);
+    $('#mini').hidden = !(state.scrolled && state.screen === 'list' && state.list === 'chris' && !state.panel && !state.detail && !state.newOpen);
   }
 
   /* ---------- Keyboard help for the two pop-ups ---------- */
@@ -895,12 +1020,14 @@
 
   function onKey(e) {
     if (e.key === 'Escape') {
-      if (state.detail) closeDetail();
+      if (state.newOpen) closeNew();
+      else if (state.detail) closeDetail();
       else if (state.panel) closeDrawer();
       return;
     }
     if (e.key === 'Tab') {
-      if (state.detail) trapTab(e, $('#detail'));
+      if (state.newOpen) trapTab(e, $('#new'));
+      else if (state.detail) trapTab(e, $('#detail'));
       else if (state.panel) trapTab(e, $('#drawer'));
     }
   }
@@ -927,6 +1054,7 @@
     $('#drawer-close').addEventListener('click', function () { closeDrawer(); });
     $('#drawer-scrim').addEventListener('click', function () { closeDrawer(); });
     $('#detail-scrim').addEventListener('click', function () { closeDetail(); });
+    $('#new-scrim').addEventListener('click', function () { closeNew(); });
     $('#screen-back').addEventListener('click', function () { if (state.screen === 'back' && state.me) goPick(state.me); });
     document.addEventListener('keydown', onKey);
     window.addEventListener('scroll', updateFloating, { passive: true });
@@ -937,6 +1065,7 @@
     wire();
 
     var saved = loadMe();
+    state.returning = !!saved;
 
     function ready(s) {
       store = s;

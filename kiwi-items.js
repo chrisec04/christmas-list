@@ -1,5 +1,6 @@
 /* Kiwi's Christmas List. Same fields as items.js, but there are no price tiers (leave out "tier").
    Give every item an id that starts with "kiwi-" so its claim never mixes with Chris' list.
+   For a NEW item, add added: '2026-11-30T13:20:00-08:00' (the date and time you added it) so returning visitors get the "New on the list" pop-up once. Never change it later.
    Optional: price, regular (usual price while on sale), stock: 'out', blurb, links, image, hidden: true. */
 window.KIWI_ITEMS = [
   {

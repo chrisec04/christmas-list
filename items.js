@@ -10,6 +10,7 @@
   - "label": optional. A short name for one option of a set, such as "Single Poké Ball". Used in the notes that connect related items.
   - "includes": optional. A list of item ids that this item already contains, such as a full box that holds the smaller options. If someone picks the full box, the smaller ones show as unavailable. If someone picks a smaller one first, the full box shows a heads-up note.
   - "group": optional. Give related items the same word (the three Palmsize Wonders options use 'palmsize'). Each item's Details window then lists the others in the group with a button to view them.
+  - "added": when you add a NEW item, give it the date and time you added it, like '2026-11-30T13:20:00-08:00'. Visitors who have been here before see a one-time "New on the list" pop-up for items added since their last visit, unless the item is already taken. Leave it off for items that should never trigger the pop-up, and never change it later.
   - "blurb": one or two short sentences shown in the Details window.
   - "links": where to buy it. Add as many as you like; each shows as a button in the Details window.
   - "image": a link to a photo, or a file you add to the images folder such as 'images/death-star.jpg'. Leave '' for a placeholder.
@@ -56,6 +57,13 @@ window.ITEMS = [
     blurb: "A Speed Champions version of Ken Block's Hoonicorn Mustang that comes with a driver minifigure.",
     links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/ken-blocks-65-ford-mustang-hoonicorn-v1-77262' }],
     image: 'images/lego-hoonicorn.jpg'
+  },
+  {
+    id: 'chikorita-squishmallow', name: 'Chikorita Squishmallows Plush (12 in)', price: 29.99, tier: 'affordable',
+    added: '2026-11-30T13:20:00-08:00',
+    blurb: 'An ultra-squeezable 12-inch Chikorita Squishmallows plush, exclusive to Pokémon Center, with embroidered eyes and a Poké Ball logo on the back.',
+    links: [{ label: 'Pokémon Center', url: 'https://www.pokemoncenter.com/product/72-11265-101/chikorita-squishmallows-plush-12-in' }],
+    image: 'images/pokemoncenter-chikorita-squishmallow.jpg'
   },
   {
     id: 'palmsize-8', group: 'palmsize', name: "Pokémon Palmsize Wonders: 8 Random Poké Balls", price: 59, tier: 'manageable',
