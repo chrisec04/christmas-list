@@ -66,7 +66,7 @@ window.ITEMS = [
     image: 'images/pokemoncenter-chikorita-squishmallow.jpg'
   },
   {
-    id: 'palmsize-8', group: 'palmsize', name: "Pokémon Palmsize Wonders: 8 Random Poké Balls", price: 59, tier: 'manageable',
+    id: 'palmsize-8', group: 'palmsize', name: "Pokémon Palmsize Wonders: 8 Random Poké Balls", price: 39.6, tier: 'manageable',
     label: '8 Random Poké Balls',
     blurb: "Eight random palm-sized Pokémon figures, each inside its own Poké Ball, from the Palmsize Wonders Series 2 blind box series.",
     links: [{ label: 'Funism', url: 'https://funismglobal.com/collections/pokemon/products/pokemon-palmsize-wonders-series-2-figures-us' }],
@@ -123,6 +123,12 @@ window.ITEMS = [
     image: 'images/lego-spider-man-hero-figure.jpg'
   },
   {
+    id: 'lego-at-st', name: 'LEGO AT-ST Walker', price: 159.99, regular: 199.99, tier: 'high', stock: 'out',
+    blurb: 'A detailed LEGO Star Wars build of the Imperial AT-ST walker, made for display.',
+    links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/at-st-walker-75417' }],
+    image: 'images/lego-at-st.jpg'
+  },
+  {
     id: 'lego-playstation', name: 'LEGO PlayStation', price: 179.99, tier: 'high',
     blurb: 'A 1,911 piece replica of the original PlayStation console and controller, with dioramas of Ape Escape and Gran Turismo hidden under the lid.',
     links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/playstation-72306' }],
@@ -139,12 +145,6 @@ window.ITEMS = [
     blurb: 'A LEGO Art mosaic of the Milky Way that you build and hang on the wall.',
     links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/the-milky-way-galaxy-31212' }],
     image: 'images/lego-milky-way.jpg'
-  },
-  {
-    id: 'lego-at-st', name: 'LEGO AT-ST Walker', price: 199.99, tier: 'high', stock: 'out',
-    blurb: 'A detailed LEGO Star Wars build of the Imperial AT-ST walker, made for display.',
-    links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/at-st-walker-75417' }],
-    image: 'images/lego-at-st.jpg'
   },
   {
     id: 'corsair-xeneon-edge', name: 'Corsair Xeneon Edge 14.5 inch touchscreen (Atomic Purple)', price: 199.99, regular: 249.99, tier: 'high',

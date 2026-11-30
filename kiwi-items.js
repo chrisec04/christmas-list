@@ -10,7 +10,7 @@ window.KIWI_ITEMS = [
     image: 'images/kiwi-chewy-egift.jpg'
   },
   {
-    id: 'kiwi-purr-pops', name: 'Bonkers Purr Pops Salmon cat treats (4 pack)', price: 1.99, regular: 2.49,
+    id: 'kiwi-purr-pops', name: 'Bonkers Purr Pops Salmon cat treats (4 pack)', price: 2.49,
     blurb: 'Freeze-dried salmon treats shaped like hearts on a stick, so Kiwi can lick and nibble. There are 4 in a pack.',
     links: [{ label: 'Chewy', url: 'https://www.chewy.com/bonkers-purr-pops-lip-smackin-grain/dp/1291014' }],
     image: 'images/kiwi-purr-pops.jpg'
