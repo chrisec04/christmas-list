@@ -123,12 +123,6 @@ window.ITEMS = [
     image: 'images/lego-spider-man-hero-figure.jpg'
   },
   {
-    id: 'lego-at-st', name: 'LEGO AT-ST Walker', price: 159.99, regular: 199.99, tier: 'high', stock: 'out',
-    blurb: 'A detailed LEGO Star Wars build of the Imperial AT-ST walker, made for display.',
-    links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/at-st-walker-75417' }],
-    image: 'images/lego-at-st.jpg'
-  },
-  {
     id: 'lego-playstation', name: 'LEGO PlayStation', price: 179.99, tier: 'high',
     blurb: 'A 1,911 piece replica of the original PlayStation console and controller, with dioramas of Ape Escape and Gran Turismo hidden under the lid.',
     links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/playstation-72306' }],
@@ -141,19 +135,16 @@ window.ITEMS = [
     image: 'images/lego-countach.jpg'
   },
   {
-    id: 'lego-milky-way', name: 'LEGO The Milky Way Galaxy', price: 199.99, tier: 'high',
+    id: 'lego-milky-way', name: 'LEGO The Milky Way Galaxy', price: 199.99, tier: 'high', stock: 'out',
     blurb: 'A LEGO Art mosaic of the Milky Way that you build and hang on the wall.',
     links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/the-milky-way-galaxy-31212' }],
     image: 'images/lego-milky-way.jpg'
   },
   {
-    id: 'corsair-xeneon-edge', name: 'Corsair Xeneon Edge 14.5 inch touchscreen (Atomic Purple)', price: 199.99, regular: 249.99, tier: 'high',
-    blurb: 'A slim touchscreen that sits beside your monitor to show PC stats and shortcuts, and it attaches to a stand or any steel surface with a magnet.',
-    links: [
-      { label: 'Corsair', url: 'https://www.corsair.com/us/en/p/monitors/cc-9011337-ww/corsair-xeneon-edge-14-5-lcd-touchscreen-atomic-purple-cc-9011337-ww' },
-      { label: 'Amazon', url: 'https://www.amazon.com/dp/B0H5KLXYKV' }
-    ],
-    image: 'images/corsair-xeneon-edge.jpg'
+    id: 'lego-at-st', name: 'LEGO AT-ST Walker', price: 199.99, tier: 'high', stock: 'out',
+    blurb: 'A detailed LEGO Star Wars build of the Imperial AT-ST walker, made for display.',
+    links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/at-st-walker-75417' }],
+    image: 'images/lego-at-st.jpg'
   },
   {
     id: 'hyperice-hip', name: 'Hyperice Normatec hip attachment', price: 200, regular: 250, tier: 'high',
@@ -166,6 +157,15 @@ window.ITEMS = [
     blurb: 'An Ultimate Collector Series LEGO model of the Imperial TIE Interceptor, built for display.',
     links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/tie-interceptor-75382' }],
     image: 'images/lego-tie-interceptor.jpg'
+  },
+  {
+    id: 'corsair-xeneon-edge', name: 'Corsair Xeneon Edge 14.5 inch touchscreen (Atomic Purple)', price: 249.99, tier: 'high',
+    blurb: 'A slim touchscreen that sits beside your monitor to show PC stats and shortcuts, and it attaches to a stand or any steel surface with a magnet.',
+    links: [
+      { label: 'Corsair', url: 'https://www.corsair.com/us/en/p/monitors/cc-9011337-ww/corsair-xeneon-edge-14-5-lcd-touchscreen-atomic-purple-cc-9011337-ww' },
+      { label: 'Amazon', url: 'https://www.amazon.com/dp/B0H5KLXYKV' }
+    ],
+    image: 'images/corsair-xeneon-edge.jpg'
   },
   {
     id: 'elgato-4k-x', name: 'Elgato Game Capture 4K X', price: 249.99, tier: 'high',

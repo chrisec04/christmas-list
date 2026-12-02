@@ -10,7 +10,7 @@ window.KIWI_ITEMS = [
     image: 'images/kiwi-chewy-egift.jpg'
   },
   {
-    id: 'kiwi-purr-pops', name: 'Bonkers Purr Pops Salmon cat treats (4 pack)', price: 2.49,
+    id: 'kiwi-purr-pops', name: 'Bonkers Purr Pops Salmon cat treats (4 pack)', price: 1.99, regular: 2.49,
     blurb: 'Freeze-dried salmon treats shaped like hearts on a stick, so Kiwi can lick and nibble. There are 4 in a pack.',
     links: [{ label: 'Chewy', url: 'https://www.chewy.com/bonkers-purr-pops-lip-smackin-grain/dp/1291014' }],
     image: 'images/kiwi-purr-pops.jpg'
@@ -22,7 +22,7 @@ window.KIWI_ITEMS = [
     image: 'images/kiwi-silvervine.jpg'
   },
   {
-    id: 'kiwi-churu-tub', name: 'Inaba Churu Tuna & Chicken treats (50 tubes)', price: 32.96, regular: 49.99,
+    id: 'kiwi-churu-tub', name: 'Inaba Churu Tuna & Chicken treats (50 tubes)', price: 34.7, regular: 49.99,
     blurb: 'A tub of 50 creamy Churu puree tubes in tuna and chicken flavors, 0.5 oz each. Kiwi licks it right off the tube.',
     links: [{ label: 'Chewy', url: 'https://www.chewy.com/inaba-churu-tuna-chicken-puree/dp/184459' }],
     image: 'images/kiwi-churu.jpg'
