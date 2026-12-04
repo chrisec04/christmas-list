@@ -91,7 +91,7 @@ window.ITEMS = [
     image: 'images/lego-venator-75441.jpg'
   },
   {
-    id: 'lego-mini-falcon', name: 'LEGO Millennium Falcon (mini)', price: 84.99, tier: 'manageable',
+    id: 'lego-mini-falcon', name: 'LEGO Millennium Falcon (mini)', price: 84.99, tier: 'manageable', stock: 'out',
     blurb: 'A compact LEGO Star Wars Millennium Falcon, a smaller take on the classic smuggling ship.',
     links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/millennium-falcon-75375' }],
     image: 'images/lego-mini-falcon.jpg'
@@ -237,7 +237,7 @@ window.ITEMS = [
     image: 'images/yolocam-s7.jpg'
   },
   {
-    id: 'lego-death-star', name: 'LEGO Death Star', price: 999.99, tier: 'expensive',
+    id: 'lego-death-star', name: 'LEGO Death Star', price: 999.99, tier: 'expensive', stock: 'out',
     blurb: 'A huge LEGO Star Wars build of the Death Star. It is the biggest set on the list.',
     links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/death-star-75419' }],
     image: 'images/lego-death-star.jpg'
