@@ -22,7 +22,7 @@ window.KIWI_ITEMS = [
     image: 'images/kiwi-silvervine.jpg'
   },
   {
-    id: 'kiwi-churu-tub', name: 'Inaba Churu Tuna & Chicken treats (50 tubes)', price: 34.7, regular: 49.99,
+    id: 'kiwi-churu-tub', name: 'Inaba Churu Tuna & Chicken treats (50 tubes)', price: 32.96, regular: 49.99,
     blurb: 'A tub of 50 creamy Churu puree tubes in tuna and chicken flavors, 0.5 oz each. Kiwi licks it right off the tube.',
     links: [{ label: 'Chewy', url: 'https://www.chewy.com/inaba-churu-tuna-chicken-puree/dp/184459' }],
     image: 'images/kiwi-churu.jpg'

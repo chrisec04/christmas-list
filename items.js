@@ -91,7 +91,7 @@ window.ITEMS = [
     image: 'images/lego-venator-75441.jpg'
   },
   {
-    id: 'lego-mini-falcon', name: 'LEGO Millennium Falcon (mini)', price: 84.99, tier: 'manageable', stock: 'out',
+    id: 'lego-mini-falcon', name: 'LEGO Millennium Falcon (mini)', price: 84.99, tier: 'manageable',
     blurb: 'A compact LEGO Star Wars Millennium Falcon, a smaller take on the classic smuggling ship.',
     links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/millennium-falcon-75375' }],
     image: 'images/lego-mini-falcon.jpg'
