@@ -153,19 +153,25 @@ window.ITEMS = [
     image: 'images/hyperice-hip.jpg'
   },
   {
-    id: 'lego-tie-interceptor', name: 'LEGO TIE Interceptor', price: 229.99, tier: 'high', stock: 'out', retiring: true,
-    blurb: 'An Ultimate Collector Series LEGO model of the Imperial TIE Interceptor, built for display.',
-    links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/tie-interceptor-75382' }],
-    image: 'images/lego-tie-interceptor.jpg'
-  },
-  {
-    id: 'corsair-xeneon-edge', name: 'Corsair Xeneon Edge 14.5 inch touchscreen (Atomic Purple)', price: 249.99, tier: 'high',
+    id: 'corsair-xeneon-edge', name: 'Corsair Xeneon Edge 14.5 inch touchscreen (Atomic Purple)', price: 219.99, regular: 249.99, tier: 'high',
     blurb: 'A slim touchscreen that sits beside your monitor to show PC stats and shortcuts, and it attaches to a stand or any steel surface with a magnet.',
     links: [
       { label: 'Corsair', url: 'https://www.corsair.com/us/en/p/monitors/cc-9011337-ww/corsair-xeneon-edge-14-5-lcd-touchscreen-atomic-purple-cc-9011337-ww' },
       { label: 'Amazon', url: 'https://www.amazon.com/dp/B0H5KLXYKV' }
     ],
     image: 'images/corsair-xeneon-edge.jpg'
+  },
+  {
+    id: 'lego-tie-interceptor', name: 'LEGO TIE Interceptor', price: 229.99, tier: 'high', stock: 'out', retiring: true,
+    blurb: 'An Ultimate Collector Series LEGO model of the Imperial TIE Interceptor, built for display.',
+    links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/tie-interceptor-75382' }],
+    image: 'images/lego-tie-interceptor.jpg'
+  },
+  {
+    id: 'lego-poke-ball', name: "LEGO Iconic Trainer Moments Poké Ball", price: 239.99, regular: 299.99, tier: 'high',
+    blurb: "A 2,386 piece Poké Ball that opens to reveal a battle scene in one half and Professor Oak's lab in the other.",
+    links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/iconic-trainer-moments-poke-ball-72154' }],
+    image: 'images/lego-poke-ball.jpg'
   },
   {
     id: 'elgato-4k-x', name: 'Elgato Game Capture 4K X', price: 249.99, tier: 'high',
@@ -189,12 +195,6 @@ window.ITEMS = [
     image: 'images/funism-eevee.jpg'
   },
   {
-    id: 'lego-poke-ball', name: "LEGO Iconic Trainer Moments Poké Ball", price: 299.99, tier: 'expensive',
-    blurb: "A 2,386 piece Poké Ball that opens to reveal a battle scene in one half and Professor Oak's lab in the other.",
-    links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/iconic-trainer-moments-poke-ball-72154' }],
-    image: 'images/lego-poke-ball.jpg'
-  },
-  {
     id: 'hyperice-arm', name: 'Hyperice Normatec arm attachment', price: 350, regular: 400, tier: 'expensive',
     blurb: 'Air compression sleeves for the arms and shoulders, used for recovery after a workout. A Normatec control unit is needed and is sold separately.',
     links: [{ label: 'Hyperice', url: 'https://hyperice.com/products/arm-attachment/' }, { label: 'Amazon', url: 'https://www.amazon.com/dp/B0BK5CTMTF' }],
@@ -216,16 +216,16 @@ window.ITEMS = [
     image: 'images/bambu-p1s.png'
   },
   {
+    id: 'lego-venusaur-charizard-blastoise', name: "LEGO Venusaur, Charizard and Blastoise", price: 519.99, regular: 649.99, tier: 'expensive',
+    blurb: "Three Kanto Pokémon built on jungle, volcano and beach scenes that join into one big display, or pose each one on its own.",
+    links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/venusaur-charizard-and-blastoise-72153' }],
+    image: 'images/lego-pokemon-kanto-trio.jpg'
+  },
+  {
     id: 'lego-ucs-venator', name: 'LEGO UCS Venator-Class Republic Attack Cruiser', price: 649.99, tier: 'expensive', stock: 'out', retiring: true,
     blurb: 'A giant Ultimate Collector Series LEGO model of the Republic Attack Cruiser from Star Wars, made for display.',
     links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/venator-class-republic-attack-cruiser-75367' }],
     image: 'images/lego-ucs-venator.jpg'
-  },
-  {
-    id: 'lego-venusaur-charizard-blastoise', name: "LEGO Venusaur, Charizard and Blastoise", price: 649.99, tier: 'expensive',
-    blurb: "Three Kanto Pokémon built on jungle, volcano and beach scenes that join into one big display, or pose each one on its own.",
-    links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/venusaur-charizard-and-blastoise-72153' }],
-    image: 'images/lego-pokemon-kanto-trio.jpg'
   },
   {
     id: 'yolocam-s7', name: 'YoloLiv YoloCam S7 camera with 18mm lens', price: 749, regular: 799, tier: 'expensive',
