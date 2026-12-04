@@ -46,7 +46,7 @@ window.ITEMS = [
     image: 'images/gift-cards.jpg'
   },
   {
-    id: 'palmsize-single', group: 'palmsize', name: "Pokémon Palmsize Wonders: Single Poké Ball", price: 9.9, tier: 'affordable',
+    id: 'palmsize-single', group: 'palmsize', name: "Pokémon Palmsize Wonders: Single Poké Ball", price: 9.9, tier: 'affordable', stock: 'out',
     label: 'Single Poké Ball',
     blurb: "A palm-sized Pokémon figure that comes inside a Poké Ball, from a blind box series of Eevee and its evolutions. You find out which one when it opens.",
     links: [{ label: 'Funism', url: 'https://funismglobal.com/collections/pokemon/products/pokemon-palmsize-wonders-series-2-figures-us' }],
@@ -66,7 +66,7 @@ window.ITEMS = [
     image: 'images/pokemoncenter-chikorita-squishmallow.jpg'
   },
   {
-    id: 'palmsize-8', group: 'palmsize', name: "Pokémon Palmsize Wonders: 8 Random Poké Balls", price: 39.6, tier: 'manageable',
+    id: 'palmsize-8', group: 'palmsize', name: "Pokémon Palmsize Wonders: 8 Random Poké Balls", price: 39.6, tier: 'manageable', stock: 'out',
     label: '8 Random Poké Balls',
     blurb: "Eight random palm-sized Pokémon figures, each inside its own Poké Ball, from the Palmsize Wonders Series 2 blind box series.",
     links: [{ label: 'Funism', url: 'https://funismglobal.com/collections/pokemon/products/pokemon-palmsize-wonders-series-2-figures-us' }],
@@ -97,7 +97,7 @@ window.ITEMS = [
     image: 'images/lego-mini-falcon.jpg'
   },
   {
-    id: 'palmsize-box', group: 'palmsize', name: "Pokémon Palmsize Wonders: Full Box (16 Poké Balls)", price: 89, tier: 'manageable',
+    id: 'palmsize-box', group: 'palmsize', name: "Pokémon Palmsize Wonders: Full Box (16 Poké Balls)", price: 89, tier: 'manageable', stock: 'out',
     label: 'Full Box',
     includes: ['palmsize-single', 'palmsize-8'],
     blurb: "The whole display box of 16 palm-sized Pokémon figures in Poké Balls. It has everything in the single and 8 ball options, so only one of the three needs to be picked.",
