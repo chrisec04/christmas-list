@@ -168,12 +168,6 @@ window.ITEMS = [
     image: 'images/lego-tie-interceptor.jpg'
   },
   {
-    id: 'lego-poke-ball', name: "LEGO Iconic Trainer Moments Poké Ball", price: 239.99, regular: 299.99, tier: 'high',
-    blurb: "A 2,386 piece Poké Ball that opens to reveal a battle scene in one half and Professor Oak's lab in the other.",
-    links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/iconic-trainer-moments-poke-ball-72154' }],
-    image: 'images/lego-poke-ball.jpg'
-  },
-  {
     id: 'elgato-4k-x', name: 'Elgato Game Capture 4K X', price: 249.99, tier: 'high',
     blurb: 'A USB capture card that records and streams console or PC gameplay at up to 4K and 144 frames per second.',
     links: [
@@ -193,6 +187,12 @@ window.ITEMS = [
     blurb: 'A large Eevee figure about 44 cm (17 inches) tall, made of PVC, for sitting out on a shelf or the floor.',
     links: [{ label: 'Funism', url: 'https://funismglobal.com/products/pokemon-eevee-home-collection-us' }],
     image: 'images/funism-eevee.jpg'
+  },
+  {
+    id: 'lego-poke-ball', name: "LEGO Iconic Trainer Moments Poké Ball", price: 299.99, tier: 'expensive',
+    blurb: "A 2,386 piece Poké Ball that opens to reveal a battle scene in one half and Professor Oak's lab in the other.",
+    links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/iconic-trainer-moments-poke-ball-72154' }],
+    image: 'images/lego-poke-ball.jpg'
   },
   {
     id: 'hyperice-arm', name: 'Hyperice Normatec arm attachment', price: 350, regular: 400, tier: 'expensive',
@@ -216,7 +216,7 @@ window.ITEMS = [
     image: 'images/bambu-p1s.png'
   },
   {
-    id: 'lego-venusaur-charizard-blastoise', name: "LEGO Venusaur, Charizard and Blastoise", price: 519.99, regular: 649.99, tier: 'expensive',
+    id: 'lego-venusaur-charizard-blastoise', name: "LEGO Venusaur, Charizard and Blastoise", price: 649.99, tier: 'expensive',
     blurb: "Three Kanto Pokémon built on jungle, volcano and beach scenes that join into one big display, or pose each one on its own.",
     links: [{ label: 'LEGO', url: 'https://www.lego.com/en-us/product/venusaur-charizard-and-blastoise-72153' }],
     image: 'images/lego-pokemon-kanto-trio.jpg'
