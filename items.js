@@ -66,6 +66,13 @@ window.ITEMS = [
     image: 'images/pokemoncenter-chikorita-squishmallow.jpg'
   },
   {
+    id: 'vaultx-9-pocket-binder', name: 'Vault X 9-Pocket Exo-Tec Zip Binder (Metallic Silver)', price: 31.99, tier: 'affordable',
+    added: '2026-12-10T16:36:00-08:00',
+    blurb: 'A padded, water-resistant zip binder for trading cards with 20 double-sided pages of 9 side-loading pockets each, holding up to 360 cards. This is the 9-pocket version in Metallic Silver.',
+    links: [{ label: 'Vault X', url: 'https://us.vaultx.com/collections/metallics/products/9-pocket-exo-tec-zip-binder-metallic-silver' }],
+    image: 'images/vaultx-9-pocket-binder.jpg'
+  },
+  {
     id: 'palmsize-8', group: 'palmsize', name: "Pokémon Palmsize Wonders: 8 Random Poké Balls", price: 39.6, tier: 'manageable', stock: 'out',
     label: '8 Random Poké Balls',
     blurb: "Eight random palm-sized Pokémon figures, each inside its own Poké Ball, from the Palmsize Wonders Series 2 blind box series.",
