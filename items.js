@@ -142,7 +142,7 @@ window.ITEMS = [
     image: 'images/lego-countach.jpg'
   },
   {
-    id: 'lego-milky-way', name: 'LEGO The Milky Way Galaxy', price: 199.99, tier: 'high', stock: 'out',
+    id: 'lego-milky-way', name: 'LEGO The Milky Way Galaxy', price: 199.99, tier: 'high',
     blurb: 'A LEGO Art mosaic of the Milky Way that you build and hang on the wall.',
     links: [{ label: 'LEGO.com', url: 'https://www.lego.com/en-us/product/the-milky-way-galaxy-31212' }],
     image: 'images/lego-milky-way.jpg'
